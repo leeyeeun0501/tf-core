@@ -6,21 +6,21 @@ variable "env" {
 }
 
 variable "port" {
-  type = number
+  type    = number
   default = 80
 }
 
 variable "associate_public_address" {
-  type = bool
+  type    = bool
   default = false
 }
 
 variable "cidr_blocks" {
-  type = list(string)
-  default = [ "10.0.1.0/16", "10.0.2.0/16", "10.0.3.0/16" ]
+  type    = list(string)
+  default = ["10.0.1.0/16", "10.0.2.0/16", "10.0.3.0/16"]
 }
 
 variable "ports" {
-  type = list(number)
-  default = [ 80, 8088, 8081 ]
+  type    = list(number)
+  default = [80, 8088, 8081]
 }

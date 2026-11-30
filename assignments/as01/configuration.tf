@@ -54,8 +54,8 @@ resource "aws_security_group" "web" {
   vpc_id      = aws_vpc.main.id
 
   tags = {
-    Name = "${local.project}-sg-${local.sg.name}"
-    Role = "${local.sg.name}"
+    Name    = "${local.project}-sg-${local.sg.name}"
+    Role    = "${local.sg.name}"
     Project = "${local.project}-${local.sg.name}"
   }
 }
