@@ -3,7 +3,7 @@ variable "instance_type" {
   default = "t3.small"
 
   validation {
-    condition     = contains(["t3.micro", "t3+.small"], var.instance_type)
+    condition     = contains(["t3.micro", "t3.small"], var.instance_type)
     error_message = "instance type은 3t.micro,  t3.small 중에 하나여야 합니다."
 
   }
