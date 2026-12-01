@@ -41,7 +41,7 @@ resource "aws_security_group" "instance" {
   }
 
   tags = {
-    name = "${local.namespace}-sg-instance"
+    Name = "${local.namespace}-sg-instance"
   }
 }
 
