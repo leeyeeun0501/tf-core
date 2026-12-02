@@ -800,6 +800,7 @@ gradle-app.setting
 
 # 2. 상태 파일 (공개 시 인프라 보안 위험 및 충돌 원인)
 *.tfstate
+*.tfstate.*
 *.tfstate.backup
 *.tfstate.lock.info
 

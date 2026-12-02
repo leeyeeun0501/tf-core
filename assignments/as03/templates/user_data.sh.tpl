@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+# user_data 교체 계획 확인용
 
 # 1. 빌드 도구와 웹 서버 설치
 dnf install -y git java-21-amazon-corretto-devel nodejs22 nodejs22-npm nginx
@@ -11,12 +12,12 @@ set -euo pipefail
 cd /home/ec2-user
 git clone --depth 1 https://github.com/kdt-6-aws-3/middle-project-was.git petclinic-was
 cd petclinic-was
-chmod +x ./gradlew
-./gradlew --no-daemon clean bootJar
+chmod +x ./mvnw
+./mvnw -B -DskipTests clean package
 '
 
 install -d -m 755 /opt/petclinic
-install -m 644 /home/ec2-user/petclinic-was/build/libs/spring-petclinic-*.jar /opt/petclinic/petclinic.jar
+install -m 644 /home/ec2-user/petclinic-was/target/*.jar /opt/petclinic/petclinic.jar
 
 # 3. PetClinic WEB 다운로드 및 빌드
 sudo -u ec2-user bash -lc '
