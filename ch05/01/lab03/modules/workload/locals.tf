@@ -10,7 +10,7 @@ locals {
     associate_public_ip_address = true
     subnet_id                   = var.instance_subnet_id
 
-    iam_instance_profile =  var.instance_iam_instance_profile
+    iam_instance_profile = var.instance_iam_instance_profile
 
     allow_access = {
       port        = 80

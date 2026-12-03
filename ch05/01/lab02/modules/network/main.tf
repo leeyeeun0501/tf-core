@@ -17,8 +17,8 @@ resource "aws_internet_gateway" "this" {
 }
 
 resource "aws_subnet" "this" {
-  vpc_id                  = aws_vpc.this.id
-  
+  vpc_id = aws_vpc.this.id
+
   cidr_block              = local.subnet.cidr_block
   availability_zone       = local.subnet.availability_zone
   map_public_ip_on_launch = local.subnet.map_public_ip_on_launch

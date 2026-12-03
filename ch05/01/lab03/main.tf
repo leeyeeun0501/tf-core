@@ -3,7 +3,7 @@ module "workload" {
 
   namespace = local.namespace
 
-  vpc_id = module.network.vpc.id
+  vpc_id             = module.network.vpc.id
   instance_subnet_id = module.network.subnet.id
 
   instance_iam_instance_profile = module.iam.iam_instance_profile
