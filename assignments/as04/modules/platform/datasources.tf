@@ -10,6 +10,6 @@ data "aws_iam_policy_document" "ec2_assume_role" {
   }
 }
 
-data "aws_iam_policy" "aws_ssm_core_policy" {
+data "aws_iam_policy" "ssm_instance_core" {
   name = "AmazonSSMManagedInstanceCore"
 }

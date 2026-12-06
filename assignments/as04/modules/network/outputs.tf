@@ -1,29 +1,30 @@
 output "vpc" {
   value = {
-    main = {
-      id         = aws_vpc.this.id
-      cidr_block = aws_vpc.this.cidr_block
-    }
+    id = aws_vpc.this.id
   }
 }
 
 output "subnet" {
   value = {
-    "public-a" = {
-      id         = aws_subnet.public_a.id
-      cidr_block = aws_subnet.public_a.cidr_block
+    (local.public_subnet[0].name) = {
+      id         = aws_subnet.public_0.id
+      cidr_block = aws_subnet.public_0.cidr_block
     }
-    "public-b" = {
-      id         = aws_subnet.public_b.id
-      cidr_block = aws_subnet.public_b.cidr_block
+
+    (local.public_subnet[1].name) = {
+      id         = aws_subnet.public_1.id
+      cidr_block = aws_subnet.public_1.cidr_block
     }
-    "private-a" = {
-      id         = aws_subnet.private_a.id
-      cidr_block = aws_subnet.private_a.cidr_block
+
+    (local.private_subnet[0].name) = {
+      id         = aws_subnet.private_0.id
+      cidr_block = aws_subnet.private_0.cidr_block
     }
-    "private-b" = {
-      id         = aws_subnet.private_b.id
-      cidr_block = aws_subnet.private_b.cidr_block
+
+    (local.private_subnet[1].name) = {
+      id         = aws_subnet.private_1.id
+      cidr_block = aws_subnet.private_1.cidr_block
     }
+
   }
 }

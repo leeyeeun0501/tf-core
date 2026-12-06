@@ -17,3 +17,13 @@ variable "service_port" {
     error_message = "service_port는 1부터 65535 사이여야 합니다."
   }
 }
+
+variable "infra_db_password" {
+  type      = string
+  sensitive = true
+
+  validation {
+    condition     = length(var.infra_db_password) >= 8
+    error_message = "db_password는 8자 이상이어야 합니다."
+  }
+}

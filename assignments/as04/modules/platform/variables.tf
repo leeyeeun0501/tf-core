@@ -6,18 +6,18 @@ variable "vpc_id" {
   type = string
 }
 
-variable "lb_subnet_ids" {
+variable "lb_subnets" {
   type = list(string)
 }
 
-variable "listener_port" {
-  type = number
+variable "db_subnet_ids" {
+  type = list(string)
 }
 
-variable "target_port" {
-  type = number
+variable "db_allow_access_cidr_blocks" {
+  type = list(string)
 }
 
-variable "health_check_path" {
+variable "db_password" {
   type = string
 }

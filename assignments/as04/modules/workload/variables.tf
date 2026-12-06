@@ -6,46 +6,22 @@ variable "vpc_id" {
   type = string
 }
 
-variable "private_subnet_ids" {
+variable "asg_vpc_zone_identifier" {
   type = list(string)
 }
 
-variable "alb_security_group_id" {
+variable "asg_target_group_arns" {
+  type = list(string)
+}
+
+variable "asg_deploy_version" {
   type = string
 }
 
-variable "target_group_arn" {
+variable "lt_allow_access_security_group_ids" {
+  type = list(string)
+}
+
+variable "lt_iam_instance_profile_name" {
   type = string
-}
-
-variable "instance_profile_name" {
-  type = string
-}
-
-variable "service_port" {
-  type = number
-}
-
-variable "instance_type" {
-  type = string
-}
-
-variable "asg_min_size" {
-  type = number
-}
-
-variable "asg_max_size" {
-  type = number
-}
-
-variable "asg_desired_capacity" {
-  type = number
-}
-
-variable "common_tags" {
-  type = object({
-    Organization = string
-    Project      = string
-    ManagedBy    = string
-  })
 }
