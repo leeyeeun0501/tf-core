@@ -1,12 +1,12 @@
 output "instance" {
   value = {
     (local.instance.name) = {
-      id        = aws_instance.this.id
-      public_ip = aws_instance.this.public_ip
+      id        = aws_instance.spring.id
+      public_ip = aws_instance.spring.public_ip
     }
   }
 }
 
 output "app_endpoint" {
-  value = "http://${aws_instance.this.public_ip}:${local.instance.allow_access.port}"
+  value = "http://${aws_instance.spring.public_ip}:${local.instance.allow_access.port}"
 }

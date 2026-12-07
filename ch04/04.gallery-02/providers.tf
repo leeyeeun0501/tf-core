@@ -10,7 +10,7 @@ terraform {
 
   backend "s3" {
     bucket       = "tf-core-tfstate-yeoni"
-    key          = "04.03/lab02/terraform.tfstate"
+    key          = "gallery/terraform.tfstate"
     region       = "ap-northeast-2"
     encrypt      = true
     use_lockfile = true

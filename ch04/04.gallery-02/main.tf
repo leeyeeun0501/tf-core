@@ -48,7 +48,7 @@ resource "aws_security_group" "this" {
   }
 }
 
-resource "aws_instance" "this" {
+resource "aws_instance" "spring" {
   ami                         = local.instance.ami
   instance_type               = local.instance.instance_type
   associate_public_ip_address = local.instance.associate_public_ip_address
