@@ -6,9 +6,9 @@ locals {
   asg = {
     name = "app"
 
-    min_size         = 2
-    max_size         = 4
-    desired_capacity = 2
+    min_size         = var.asg_min_size
+    max_size         = var.asg_max_size
+    desired_capacity = var.asg_desired_capacity
 
     vpc_zone_identifier = var.asg_vpc_zone_identifier
     target_group_arns   = var.asg_target_group_arns
@@ -34,7 +34,7 @@ locals {
     name = "app"
 
     image_id      = data.aws_ami.amazon_linux.id
-    instance_type = "t3.small"
+    instance_type = var.lt_instance_type
 
     user_data = base64encode(templatefile("${path.module}/templates/user_data.sh.tpl", {
       profile     = "dev"
