@@ -15,5 +15,3 @@ resource "aws_internet_gateway" "this" {
     Name = "${local.namespace}-igw"
   }
 }
-
-# 
