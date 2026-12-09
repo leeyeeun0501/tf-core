@@ -21,11 +21,3 @@ variable "db_allow_access_cidr_blocks" {
 variable "db_password" {
   type = string
 }
-
-variable "db_instance_class" {
-  type = string
-}
-
-variable "db_allocated_storage" {
-  type = number
-}

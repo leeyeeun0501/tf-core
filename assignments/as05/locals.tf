@@ -10,11 +10,6 @@ locals {
     }
     db = {
       password = var.infra_db_password
-      instance_class = "db.t4g.micro"
-      allocated_storage = 20
-    }
-    lt = {
-      profile       = "dev"
     }
     asg = {
       min_size         = 1

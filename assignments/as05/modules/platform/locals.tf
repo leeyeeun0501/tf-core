@@ -46,8 +46,8 @@ locals {
 
     engine            = "mysql"
     engine_version    = "8.4"
-    instance_class    = var.db_instance_class
-    allocated_storage = var.db_allocated_storage
+    instance_class    = "db.t4g.micro"
+    allocated_storage = 20
     storage_type      = "gp3"
 
     db_name  = "petclinic"

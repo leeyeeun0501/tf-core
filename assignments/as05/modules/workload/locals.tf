@@ -37,7 +37,7 @@ locals {
     instance_type = var.lt_instance_type
 
     user_data = base64encode(templatefile("${path.module}/templates/user_data.sh.tpl", {
-      profile     = var.lt_user_data_profile
+      profile     = "dev"
       server_port = 8080
       was_port    = 8081
     }))

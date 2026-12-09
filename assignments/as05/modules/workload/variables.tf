@@ -26,6 +26,10 @@ variable "lt_iam_instance_profile_name" {
   type = string
 }
 
+variable "lt_instance_type" {
+  type = string
+}
+
 variable "asg_min_size" {
   type = number
 }
@@ -36,12 +40,4 @@ variable "asg_max_size" {
 
 variable "asg_desired_capacity" {
   type = number
-}
-
-variable "lt_instance_type" {
-  type = string
-}
-
-variable "lt_user_data_profile" {
-  type = string
 }
