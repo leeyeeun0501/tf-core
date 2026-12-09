@@ -3,7 +3,7 @@ name: 10.03.lab01 deploy
 on:
   push:
     branches: [main]
-    paths: ["ch10/03/lab01/infra/*.tf"]
+    paths: ["ch10/03/lab01/infra/core/*.tf"]
 
 permissions:
   id-token: write
@@ -16,7 +16,7 @@ concurrency:
 env:
   TF_VERSION: "1.17.2"
   AWS_REGION: "ap-northeast-2"  
-  WORKING_DIR: "ch10/03/lab01/infra"
+  WORKING_DIR: "ch10/03/lab01/infra/core"
 
 jobs:
   apply:
