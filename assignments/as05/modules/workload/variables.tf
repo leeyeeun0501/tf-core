@@ -41,3 +41,11 @@ variable "asg_max_size" {
 variable "asg_desired_capacity" {
   type = number
 }
+
+variable "lt_user_data_profile" {
+  type = string
+}
+
+variable "environment" {
+  type = string
+}

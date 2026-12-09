@@ -1,29 +1,58 @@
-variable "instance_type" {
-  type    = string
-  default = "t3.small"
+variable "org" {
+  type = string
+}
+
+variable "project" {
+  type = string
+}
+
+variable "env" {
+  type = string
 
   validation {
-    condition     = contains(["t3.micro", "t3.small"], var.instance_type)
-    error_message = "instance_type은 t3.micro 또는 t3.small이어야 합니다."
+    condition     = contains(["dev", "prod"], var.env)
+    error_message = "env는 dev 또는 prod여야 합니다."
   }
 }
 
-variable "service_port" {
-  type    = number
-  default = 8080
+variable "infra_lt_instance_type" {
+  type = string
 
   validation {
-    condition     = var.service_port >= 1 && var.service_port <= 65535
-    error_message = "service_port는 1부터 65535 사이여야 합니다."
+    condition     = contains(["t3.micro", "t3.small"], var.infra_lt_instance_type)
+    error_message = "인스턴스 유형은 t3.micro 또는 t3.small이어야 합니다."
   }
+}
+
+variable "infra_lt_profile" {
+  type = string
+}
+
+variable "infra_asg_min_size" {
+  type = number
+}
+
+variable "infra_asg_max_size" {
+  type = number
+}
+
+variable "infra_asg_desired_capacity" {
+  type = number
+}
+
+variable "infra_asg_deploy_version" {
+  type = string
+}
+
+variable "infra_db_instance_class" {
+  type = string
+}
+
+variable "infra_db_allocated_storage" {
+  type = number
 }
 
 variable "infra_db_password" {
   type      = string
   sensitive = true
-
-  validation {
-    condition     = length(var.infra_db_password) >= 8
-    error_message = "db_password는 8자 이상이어야 합니다."
-  }
 }

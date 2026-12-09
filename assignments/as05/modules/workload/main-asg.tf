@@ -28,7 +28,13 @@ resource "aws_autoscaling_group" "this" {
 
   tag {
     key                 = "DeployVersion"
-    value               = "${local.namespace}-asg-${local.asg.deploy_version}"
+    value               = var.asg_deploy_version
+    propagate_at_launch = true
+  }
+
+  tag {
+    key                 = "Environment"
+    value               = var.environment
     propagate_at_launch = true
   }
 }
