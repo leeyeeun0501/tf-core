@@ -1,0 +1,1 @@
+key = "env:/prod/as06/terraform.tfstate"
